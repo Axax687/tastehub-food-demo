@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TasteHub — Fast Food Demo Website | Burgers, Pizza & More</title>
+<meta name="description" content="Demo fast food ordering website by Asim Digital Hub. Burgers, pizza, wraps, online ordering with WhatsApp confirmation.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#fff8f0;color:#222}
+header{background:#1a1a2e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900}.logo span{color:#ff6b35}
+.cartbtn{background:#ff6b35;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,#ff6b35,#e63946);color:#fff;text-align:center;padding:56px 20px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px}.hero p{font-size:18px;opacity:.95}
+.hero a{display:inline-block;background:#fff;color:#e63946;font-weight:800;padding:14px 34px;border-radius:999px;text-decoration:none;margin-top:16px}
+.cats{text-align:center;padding:22px 10px 6px}.cat{background:#fff;border:2px solid #ff6b35;color:#e63946;padding:8px 20px;border-radius:999px;margin:4px;font-weight:700;cursor:pointer}
+.cat.on{background:#ff6b35;color:#fff}
+.grid{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.08);text-align:center}
+.emoji{font-size:52px}.card h3{margin:10px 0 4px}.card p{color:#666;font-size:14px;margin:0 0 14px}
+.row{display:flex;justify-content:space-between;align-items:center}.price{font-weight:900;color:#e63946;font-size:18px}
+.card button{background:#25d366;color:#fff;border:0;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.why{max-width:1100px;margin:10px auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:center}
+.why div{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+footer{background:#1a1a2e;color:#ccc;text-align:center;padding:30px 20px;margin-top:30px}
+#drawer{position:fixed;right:0;top:0;height:100%;width:min(360px,92vw);background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.2);padding:22px;transform:translateX(105%);transition:.3s;z-index:10;overflow:auto}
+#drawer.open{transform:none}#drawer h2{margin-top:0}
+.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.order{width:100%;background:#25d366;color:#fff;border:0;padding:15px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+.close{float:right;background:none;border:0;font-size:22px;cursor:pointer}
+</style></head><body>
+<header><div class="logo">Taste<span>Hub</span></div><button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button></header>
+<section class="hero"><h1>Hot, Fresh & Fast 🍔🍕</h1><p>Burgers, Pizza, Wraps & More — Order Online, Delivered to Your Door</p>
+<p>🚀 Free delivery on orders Rs 999+ &nbsp;•&nbsp; ⏱️ 30–40 minutes &nbsp;•&nbsp; 💵 Cash on Delivery</p>
+<a href="#menu">Order Now</a></section>
+<div class="cats" id="menu"><button class="cat" onclick="filterCat('All',this)">All</button><button class="cat" onclick="filterCat('Burgers',this)">Burgers</button><button class="cat" onclick="filterCat('Pizza',this)">Pizza</button><button class="cat" onclick="filterCat('Wraps',this)">Wraps</button><button class="cat" onclick="filterCat('Sides',this)">Sides</button><button class="cat" onclick="filterCat('Drinks',this)">Drinks</button></div>
+<div class="grid"><div class="card" data-cat="Burgers"><div class="emoji">🍔</div><h3>Zinger Burger</h3><p>Crispy fried chicken, cheese, house sauce</p><div class="row"><span class="price">Rs 450</span><button onclick="add('Zinger Burger',450)">Add +</button></div></div><div class="card" data-cat="Burgers"><div class="emoji">🍔</div><h3>Chicken Cheese Burger</h3><p>Grilled chicken patty, double cheese</p><div class="row"><span class="price">Rs 520</span><button onclick="add('Chicken Cheese Burger',520)">Add +</button></div></div><div class="card" data-cat="Burgers"><div class="emoji">🍔</div><h3>Beef Smash Burger</h3><p>Smashed beef, caramelized onion</p><div class="row"><span class="price">Rs 650</span><button onclick="add('Beef Smash Burger',650)">Add +</button></div></div><div class="card" data-cat="Pizza"><div class="emoji">🍕</div><h3>Chicken Tikka Pizza</h3><p>Small 9 inch, tikka chunks, mozzarella</p><div class="row"><span class="price">Rs 899</span><button onclick="add('Chicken Tikka Pizza',899)">Add +</button></div></div><div class="card" data-cat="Pizza"><div class="emoji">🍕</div><h3>Fajita Pizza</h3><p>Medium 12 inch, chicken fajita, capsicum</p><div class="row"><span class="price">Rs 1299</span><button onclick="add('Fajita Pizza',1299)">Add +</button></div></div><div class="card" data-cat="Pizza"><div class="emoji">🍕</div><h3>Crown Crust Pizza</h3><p>Large 14 inch, stuffed crust</p><div class="row"><span class="price">Rs 1899</span><button onclick="add('Crown Crust Pizza',1899)">Add +</button></div></div><div class="card" data-cat="Sides"><div class="emoji">🍟</div><h3>Loaded Fries</h3><p>Cheese sauce, chicken chunks, jalapeno</p><div class="row"><span class="price">Rs 399</span><button onclick="add('Loaded Fries',399)">Add +</button></div></div><div class="card" data-cat="Sides"><div class="emoji">🍗</div><h3>Chicken Wings (6 pc)</h3><p>Smoky BBQ wings</p><div class="row"><span class="price">Rs 499</span><button onclick="add('Chicken Wings (6 pc)',499)">Add +</button></div></div><div class="card" data-cat="Wraps"><div class="emoji">🌯</div><h3>Chicken Shawarma</h3><p>Garlic sauce, pickles, fries inside</p><div class="row"><span class="price">Rs 280</span><button onclick="add('Chicken Shawarma',280)">Add +</button></div></div><div class="card" data-cat="Wraps"><div class="emoji">🌯</div><h3>Malai Boti Roll</h3><p>Creamy malai boti paratha roll</p><div class="row"><span class="price">Rs 380</span><button onclick="add('Malai Boti Roll',380)">Add +</button></div></div><div class="card" data-cat="Drinks"><div class="emoji">🥤</div><h3>Cold Drink 345ml</h3><p>Chilled soft drink can</p><div class="row"><span class="price">Rs 120</span><button onclick="add('Cold Drink 345ml',120)">Add +</button></div></div><div class="card" data-cat="Drinks"><div class="emoji">🍹</div><h3>Mint Margarita</h3><p>Fresh mint, lemon, soda</p><div class="row"><span class="price">Rs 199</span><button onclick="add('Mint Margarita',199)">Add +</button></div></div></div>
+<section class="why">
+<div><h3>🚀 Fast Delivery</h3><p>Hot food at your door in 30–40 minutes.</p></div>
+<div><h3>💵 Cash on Delivery</h3><p>Pay when your order arrives. No advance needed.</p></div>
+<div><h3>📱 WhatsApp Order</h3><p>Order confirms instantly on WhatsApp.</p></div>
+<div><h3>⭐ Fresh Daily</h3><p>Made fresh on every order, never reheated.</p></div>
+</section>
+<footer><p><strong>TasteHub</strong> — Demo Website by Asim Digital Hub</p>
+<p>📞 0340 8426817 &nbsp;•&nbsp; 🕐 Open Daily 11 AM – 2 AM</p>
+<p>Want a website like this for your restaurant? WhatsApp: 0340 8426817</p></footer>
+<div id="drawer"><button class="close" onclick="toggleCart()">✕</button><h2>Your Order</h2>
+<div id="lines"><p>Cart is empty.</p></div>
+<div class="line"><strong>Delivery</strong><strong id="del">Rs 150</strong></div>
+<div class="line"><strong>Total</strong><strong id="total">Rs 0</strong></div>
+<input id="name" placeholder="Your name"><input id="phone" placeholder="Mobile number">
+<textarea id="addr" placeholder="Delivery address"></textarea>
+<button class="order" onclick="checkout()">✅ Confirm Order on WhatsApp</button></div>
+<script>
+let cart={};
+function add(n,p){cart[n]=cart[n]||{p:p,q:0};cart[n].q++;render()}
+function render(){let c=0,t=0,h='';for(let n in cart){c+=cart[n].q;t+=cart[n].p*cart[n].q;h+='<div class="line"><span>'+n+' × '+cart[n].q+'</span><span>Rs '+(cart[n].p*cart[n].q)+'</span></div>'}
+document.getElementById('count').textContent=c;document.getElementById('lines').innerHTML=h||'<p>Cart is empty.</p>';
+let d=t>=999||t==0?0:150;document.getElementById('del').textContent=d==0?'FREE':'Rs '+d;
+document.getElementById('total').textContent='Rs '+(t+d)}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
+function filterCat(c,btn){document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+document.querySelectorAll('.card').forEach(el=>el.style.display=(c=='All'||el.dataset.cat==c)?'':'none')}
+function checkout(){let n=document.getElementById('name').value,ph=document.getElementById('phone').value,a=document.getElementById('addr').value;
+if(!Object.keys(cart).length)return alert('Cart empty hai');if(!n||!ph||!a)return alert('Name, number aur address likhein');
+let t=0,msg='Assalamualaikum! TasteHub order:%0A';for(let k in cart){t+=cart[k].p*cart[k].q;msg+=k+' x '+cart[k].q+' = Rs '+(cart[k].p*cart[k].q)+'%0A'}
+let d=t>=999?0:150;msg+='Delivery: '+(d==0?'FREE':'Rs '+d)+'%0ATotal: Rs '+(t+d)+'%0AName: '+n+'%0APhone: '+ph+'%0AAddress: '+a;
+window.open('https://wa.me/923408426817?text='+msg)}
+document.querySelector('.cat').classList.add('on');
+</script></body></html>
